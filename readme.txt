@@ -4,7 +4,7 @@ Tags: review, rating, vote, reaction, schema
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,13 @@ Yes. You can define up to 5 custom criteria and show them using the provided sho
 No. The plugin currently supports only a 5-star scale.
 
 == Changelog ==
+
+= 2.0.4 – December 11, 2026 =
+- **New:** reviews and reactions now appear in Tools → Export Personal Data (post, date, status, scores, text, reaction), and Tools → Erase Personal Data handles them. Reviews stay on the post without the member's name, so post scores do not change; reactions are deleted and the post's reaction counts are recounted. Members with many reviews are handled in batches
+- **Improved:** deleting an account now does the same: before, its reviews and reactions kept pointing to the deleted account
+- **New:** suggested text for your privacy policy under Settings → Privacy → Policy Guide
+- Developers: filters `init_plugin_suite_review_system_privacy_erase_mode` ('reviews': anonymize / delete / retain, 'reactions': delete / retain) and `init_plugin_suite_review_system_privacy_per_page`
+- Translations: POT file updated, Vietnamese translation updated
 
 = 2.0.3 – November 27, 2026 =
 - **New:** review meta, like post meta and comment meta, so themes and plugins can store extra data for each review. New table `{prefix}init_review_meta` (created automatically on update) and functions `init_plugin_suite_review_system_add_review_meta()`, `_update_review_meta()`, `_get_review_meta()`, `_delete_review_meta()` and `_prime_review_meta()`, built on the WordPress Metadata API (meta type `init_review`, object cache, `added/updated/deleted_init_review_meta` hooks)

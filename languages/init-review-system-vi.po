@@ -853,3 +853,51 @@ msgstr "bình chọn"
 msgctxt "block keyword"
 msgid "stars"
 msgstr "sao"
+
+msgid "Init Review System: reviews"
+msgstr "Init Review System: đánh giá"
+
+msgid "Init Review System: reactions"
+msgstr "Init Review System: cảm xúc"
+
+msgid "Reviews"
+msgstr "Đánh giá"
+
+msgid "Reviews you wrote, with your scores."
+msgstr "Các đánh giá bạn đã viết, kèm điểm số."
+
+msgid "Average score"
+msgstr "Điểm trung bình"
+
+msgid "Scores"
+msgstr "Điểm theo tiêu chí"
+
+msgid "Link"
+msgstr "Liên kết"
+
+msgid "Reactions"
+msgstr "Cảm xúc"
+
+msgid "Your reactions to posts."
+msgstr "Cảm xúc bạn đã bày tỏ với các bài viết."
+
+msgid "Reaction"
+msgstr "Cảm xúc"
+
+msgid "Reviews were kept, as set by the site."
+msgstr "Đánh giá được giữ lại theo thiết lập của site."
+
+msgid "Reviews were kept without your name, so the scores of the posts do not change."
+msgstr "Đánh giá được giữ lại nhưng không còn gắn với tên của bạn, để điểm của bài viết không thay đổi."
+
+msgid "Reactions were kept, as set by the site."
+msgstr "Cảm xúc được giữ lại theo thiết lập của site."
+
+msgid "Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks)."
+msgstr "Init Review System lưu các dữ liệu sau về người chấm điểm, đánh giá hoặc bày tỏ cảm xúc với bài viết. Hãy chỉnh lại nội dung cho đúng với thiết lập của bạn (đánh giá của khách, chống trùng lặp)."
+
+msgid "When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. Star votes are only added to the total of the post and are not linked to you. When you react to a post while logged in, we store your reaction and the time."
+msgstr "Khi bạn viết đánh giá, chúng tôi lưu điểm số, nội dung, thời gian và tài khoản của bạn nếu đã đăng nhập. Để chống đánh giá và bình chọn trùng lặp, chúng tôi có thể lưu một mã ngắn tạo từ địa chỉ IP của bạn cùng với đánh giá và, trong tối đa một tuần, cùng với bài viết. Lượt chấm sao chỉ được cộng vào tổng điểm của bài viết, không gắn với bạn. Khi bạn bày tỏ cảm xúc với bài viết trong lúc đã đăng nhập, chúng tôi lưu cảm xúc đó và thời gian."
+
+msgid "Logged-in members can ask us to export or erase this data. When it is erased, your reactions are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you."
+msgstr "Thành viên đã đăng nhập có thể yêu cầu xuất hoặc xoá dữ liệu này. Khi xoá, cảm xúc của bạn sẽ bị xoá, còn đánh giá vẫn nằm trên bài viết nhưng không còn tên của bạn, để điểm của bài không thay đổi. Đánh giá viết với tư cách khách không gắn với địa chỉ email nên chúng tôi không thể tìm lại cho bạn."

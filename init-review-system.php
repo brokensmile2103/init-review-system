@@ -3,7 +3,7 @@
  * Plugin Name: Init Review System
  * Plugin URI: https://inithtml.com/plugin/init-review-system/
  * Description: Multi-criteria review system with admin dashboard, bulk management tools, REST API endpoints, Block Editor blocks, Abilities API support, and rich schema support for WordPress sites.
- * Version: 2.0.3
+ * Version: 2.0.4
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-review-system
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INIT_PLUGIN_SUITE_RS_VERSION', '2.0.3' );
+define( 'INIT_PLUGIN_SUITE_RS_VERSION', '2.0.4' );
 define( 'INIT_PLUGIN_SUITE_RS_SLUG', 'init-review-system' );
 define( 'INIT_PLUGIN_SUITE_RS_OPTION', 'init_plugin_suite_review_system_settings' );
 define( 'INIT_PLUGIN_SUITE_RS_NAMESPACE', 'initrsys/v1' );
@@ -39,6 +39,7 @@ require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'utils.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'rest-api.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'shortcodes.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'review-management.php';
+require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'privacy.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'reset-metabox.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'settings-page.php';
 require_once INIT_PLUGIN_SUITE_RS_INCLUDES_PATH . 'hooks.php';

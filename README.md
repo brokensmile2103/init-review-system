@@ -4,7 +4,7 @@
 
 **No bloat. Just clean reviews. Built for themes and developers.**
 
-[![Version](https://img.shields.io/badge/stable-v2.0.4-blue.svg)](https://wordpress.org/plugins/init-review-system/)
+[![Version](https://img.shields.io/badge/stable-v2.0.5-blue.svg)](https://wordpress.org/plugins/init-review-system/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 ![Made with ❤️ in HCMC](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20HCMC-blue)
 
@@ -168,6 +168,10 @@ Fetch reaction counts (and the current user's reaction, if logged in) for a post
 
 - WordPress 6.9 or later (raised from 5.5 in v2.0.0, to support the Abilities API integration)
 - PHP 7.4 or later
+
+## Credits
+
+- Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in [`licenses/material-symbols.txt`](licenses/material-symbols.txt))
 
 ## License
 

@@ -87,7 +87,7 @@
         closeTop.id = 'init-shortcode-close-top';
         closeTop.type = 'button';
         closeTop.setAttribute('aria-label', t('close', 'Close'));
-        closeTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        closeTop.innerHTML = '<svg width="20" height="20" viewBox="120 -840 720 720" fill="currentColor" aria-hidden="true"><path d="m252.85-230.85-22-22L458-480 230.85-707.15l22-22L480-502l227.15-227.15 22 22L502-480l227.15 227.15-22 22L480-458 252.85-230.85Z"></path></svg>';
         closeTop.style = `
             position:absolute;top:10px;right:10px;
             border:none;background:none;font-size:20px;cursor:pointer;

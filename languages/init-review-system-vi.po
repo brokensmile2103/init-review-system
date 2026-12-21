@@ -435,7 +435,7 @@ msgstr "Điểm trung bình:"
 
 #: includes/settings-page.php:21
 msgid "Review System"
-msgstr "Hệ thống đánh giá"
+msgstr "Review System"
 
 #: includes/settings-page.php:32 includes/settings-page.php:33
 #: init-review-system.php:98

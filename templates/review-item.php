@@ -39,8 +39,8 @@ $criteria    = isset( $criteria ) && is_array( $criteria ) ? $criteria : array()
 					for ( $i = 1; $i <= 5; $i++ ) :
 						$active = $i <= round( $avg );
 						?>
-						<svg class="star <?php echo $active ? 'active' : ''; ?>" width="20" height="20" viewBox="0 0 64 64">
-							<path fill="currentColor" d="M63.9 24.28a2 2 0 0 0-1.6-1.35l-19.68-3-8.81-18.78a2 2 0 0 0-3.62 0l-8.82 18.78-19.67 3a2 2 0 0 0-1.13 3.38l14.3 14.66-3.39 20.7a2 2 0 0 0 2.94 2.07L32 54.02l17.57 9.72a2 2 0 0 0 2.12-.11 2 2 0 0 0 .82-1.96l-3.38-20.7 14.3-14.66a2 2 0 0 0 .46-2.03"></path>
+						<svg class="star <?php echo $active ? 'active' : ''; ?>" width="20" height="20" viewBox="80 -920 800 800">
+							<path fill="currentColor" d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"></path>
 						</svg>
 					<?php endfor; ?>
 				</div>

@@ -4,7 +4,7 @@ Tags: review, rating, vote, reaction, schema
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,11 @@ Yes. You can define up to 5 custom criteria and show them using the provided sho
 No. The plugin currently supports only a 5-star scale.
 
 == Changelog ==
+
+= 2.0.5 – December 21, 2026 =
+- **Changed:** all custom icons now come from one set, **Material Symbols** by Google (Apache License 2.0): rating stars, score icon, close button and the default avatar. Sizes, colors and CSS classes are the same
+- **New:** `licenses/material-symbols.txt` and a Credits section in the readme
+- The reaction emojis and the star icon filters work as before
 
 = 2.0.4 – December 11, 2026 =
 - **New:** reviews and reactions now appear in Tools → Export Personal Data (post, date, status, scores, text, reaction), and Tools → Erase Personal Data handles them. Reviews stay on the post without the member's name, so post scores do not change; reactions are deleted and the post's reaction counts are recounted. Members with many reviews are handled in batches
@@ -502,6 +507,10 @@ No. The plugin currently supports only a 5-star scale.
 - Admin settings page with shortcode builder and control toggles
 - Minimal, responsive, theme-inheriting design
 - Developer-friendly: filters, actions, and reusable helpers
+
+== Credits ==
+
+- Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in `licenses/material-symbols.txt`)
 
 == License ==
 

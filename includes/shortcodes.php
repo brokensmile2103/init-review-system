@@ -125,11 +125,7 @@ function init_plugin_suite_review_system_shortcode_score( $atts ) {
 	$output = '<span class="init-review-score ' . esc_attr( $class ) . '">';
 	if ( $icon ) {
 		// SVG mặc định.
-		$default_svg = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <polygon fill="none" stroke="currentColor" stroke-width="1.01" 
-                points="10 2 12.63 7.27 18.5 8.12 14.25 12.22 15.25 18 
-                        10 15.27 4.75 18 5.75 12.22 1.5 8.12 7.37 7.27"></polygon>
-        </svg> ';
+		$default_svg = '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m323-245 157-94 157 95-42-178 138-120-182-16-71-168-71 167-182 16 138 120-42 178Zm-90 125 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Zm247-355Z"></path></svg> ';
 
 		// Cho phép thay thế SVG qua filter (giữ nguyên tên hook cũ để tương thích).
 		$output .= apply_filters( 'init_plugin_suite_review_score_star_icon', $default_svg, $post_id, $score ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
@@ -207,7 +203,7 @@ function init_plugin_suite_review_system_shortcode_system( $atts ) {
 	// Stars.
 	$output .= '<div class="init-review-stars">';
 
-	$default_star_svg = '<svg class="i-star" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M63.9 24.28a2 2 0 0 0-1.6-1.35l-19.68-3-8.81-18.78a2 2 0 0 0-3.62 0l-8.82 18.78-19.67 3a2 2 0 0 0-1.13 3.38l14.3 14.66-3.39 20.7a2 2 0 0 0 2.94 2.07L32 54.02l17.57 9.72a2 2 0 0 0 2.12-.11 2 2 0 0 0 .82-1.96l-3.38-20.7 14.3-14.66a2 2 0 0 0 .46-2.03"></path></svg>';
+	$default_star_svg = '<svg class="i-star" width="20" height="20" viewBox="80 -920 800 800" aria-hidden="true"><path fill="currentColor" d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"></path></svg>';
 
 	for ( $i = 1; $i <= 5; $i++ ) {
 		// Cho phép thay thế icon ngôi sao qua filter.

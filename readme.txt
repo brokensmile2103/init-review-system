@@ -4,7 +4,7 @@ Tags: review, rating, vote, reaction, schema
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,7 +164,12 @@ Modify JSON-LD schema output array.
 **`init_plugin_suite_review_system_after_vote`**
 Run custom logic after a single-star vote is submitted.
 **Applies to:** REST `/vote`
-**Params:** `int $post_id`, `float $score`, `float $avg_score`, `int $total_votes`
+**Params:** `int $post_id`, `float $score`, `float $avg_score`, `int $total_votes`, `float $weighted_score`, `int $user_id` (since 2.0.6, `0` for guests)
+
+**`init_plugin_suite_review_system_vote_changed`** *(action, since 2.0.6)*
+Fires after a logged-in member changes an earlier star vote. `after_vote` only fires for new votes.
+**Applies to:** REST `/vote`, `init_plugin_suite_review_system_add_vote()`
+**Params:** `int $post_id`, `float $score`, `float $previous`, `float $avg_score`, `int $total_votes`, `int $user_id`
 
 **`init_plugin_suite_review_system_after_criteria_review`**
 Trigger custom logic after a multi-criteria review is submitted.
@@ -244,6 +249,15 @@ Yes. You can define up to 5 custom criteria and show them using the provided sho
 No. The plugin currently supports only a 5-star scale.
 
 == Changelog ==
+
+= 2.0.6 – December 23, 2026 =
+- **New:** logged-in members now have one star vote per post, on every device. Voting again changes the earlier vote instead of adding another one. Before, the vote was only remembered in the browser, so the same member could vote again from another phone or after clearing the browser. Votes made before this update are kept in the totals
+- **New:** table `{prefix}init_review_votes` (created automatically on update). Until then votes are counted as before
+- **New (developers):** `init_plugin_suite_review_system_add_vote( $post_id, $score, $user_id )` and `init_plugin_suite_review_system_get_user_vote( $post_id, $user_id )`, so themes and apps can vote without going through the REST API; action `init_plugin_suite_review_system_vote_changed`; `/vote` also returns `user_score` and `changed`
+- **Improved:** lists of the latest reviews of the whole site are faster on large sites, with a new index on status and date
+- **Improved:** with strict IP check on, a member can still change their own vote
+- **Privacy:** star votes of members are included in Export Personal Data and forgotten by Erase Personal Data, on account deletion and when the ratings of a post are reset. The suggested privacy policy text is updated
+- Translations: POT file updated, Vietnamese translation updated
 
 = 2.0.5 – December 21, 2026 =
 - **Changed:** all custom icons now come from one set, **Material Symbols** by Google (Apache License 2.0): rating stars, score icon, close button and the default avatar. Sizes, colors and CSS classes are the same

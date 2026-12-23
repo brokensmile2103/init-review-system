@@ -320,36 +320,21 @@ function init_plugin_suite_review_system_rest_submit_vote( $request ) {
 		}
 	}
 
-	// Nếu bật kiểm tra IP → chặn IP trùng.
-	if ( ! empty( $options['strict_ip_check'] ) && init_plugin_suite_review_system_is_ip_recent( $post_id, 'simple' ) ) {
-		return new WP_Error( 'duplicate_ip', __( 'You have already voted recently.', 'init-review-system' ), array( 'status' => 429 ) );
+	// 2.0.6: thành viên chỉ có 1 phiếu cho mỗi bài, vote lại = đổi phiếu (includes/member-votes.php).
+	$result = init_plugin_suite_review_system_add_vote( $post_id, $score, get_current_user_id() );
+	if ( is_wp_error( $result ) ) {
+		return $result;
 	}
-
-	// Cộng dồn atomic (tránh lost update khi nhiều vote xảy ra cùng lúc).
-	$new_total_score = init_plugin_suite_review_system_atomic_increment_meta( $post_id, '_init_review_total', $score );
-	$new_total_count = (int) init_plugin_suite_review_system_atomic_increment_meta( $post_id, '_init_review_count', 1 );
-	$new_avg         = $new_total_count > 0 ? round( $new_total_score / $new_total_count, 2 ) : 0;
-
-	// Avg/weighted chỉ là giá trị hiển thị được tính lại từ total/count (nguồn
-	// sự thật) mỗi lần vote, nên tự "chữa lành" ngay ở lượt vote kế tiếp.
-	update_post_meta( $post_id, '_init_review_avg', $new_avg );
-
-	// Weighted score dùng điểm trung bình toàn site (cache 1 giờ). Trước đây
-	// transient này bị xoá sau MỖI lượt vote, khiến gần như lượt vote nào cũng
-	// phải chạy lại AVG() trên toàn bảng postmeta — rất nặng với site lớn,
-	// trong khi trung bình toàn site gần như không đổi sau một lượt vote.
-	$weighted_score = init_plugin_suite_review_system_refresh_weighted_score( $post_id, $new_avg, $new_total_count );
-
-	// Hook mở rộng.
-	do_action( 'init_plugin_suite_review_system_after_vote', $post_id, $score, $new_avg, $new_total_count, $weighted_score );
 
 	return rest_ensure_response(
 		array(
 			'success'     => true,
 			'post_id'     => $post_id,
-			'score'       => $new_avg,
-			'total_votes' => $new_total_count,
+			'score'       => $result['score'],
+			'total_votes' => $result['total_votes'],
 			'max_score'   => 5,
+			'user_score'  => $result['user_score'],
+			'changed'     => $result['changed'],
 		)
 	);
 }

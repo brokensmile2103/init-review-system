@@ -9,37 +9,38 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-26T04:28:46+00:00\n"
+"POT-Creation-Date: 2026-12-23T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-review-system\n"
 
 #. Plugin Name of the plugin
-#: init-review-system.php
+#: init-review-system.php:5
 #: includes/abilities-api.php:31
 #: includes/blocks.php:42
+#: includes/privacy.php:357
 #: includes/settings-page.php:20
-#: includes/shortcodes.php:362
+#: includes/shortcodes.php:358
 msgid "Init Review System"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: init-review-system.php
+#: init-review-system.php:7
 msgid "https://inithtml.com/plugin/init-review-system/"
 msgstr ""
 
 #. Description of the plugin
-#: init-review-system.php
+#: init-review-system.php:9
 msgid "Multi-criteria review system with admin dashboard, bulk management tools, REST API endpoints, Block Editor blocks, Abilities API support, and rich schema support for WordPress sites."
 msgstr ""
 
 #. Author of the plugin
-#: init-review-system.php
+#: init-review-system.php:13
 msgid "Init HTML"
 msgstr ""
 
 #. Author URI of the plugin
-#: init-review-system.php
+#: init-review-system.php:15
 msgid "https://inithtml.com/"
 msgstr ""
 
@@ -95,10 +96,147 @@ msgstr ""
 msgid "A valid post ID is required."
 msgstr ""
 
-#: includes/criteria-review.php:268
-#: includes/rest-api.php:516
-#: includes/rest-api.php:561
+#: includes/criteria-review.php:271
+#: includes/rest-api.php:547
+#: includes/rest-api.php:592
 msgid "Invalid post ID."
+msgstr ""
+
+#: includes/member-votes.php:175
+#: includes/rest-api.php:307
+msgid "Invalid post ID or score."
+msgstr ""
+
+#: includes/member-votes.php:185
+msgid "You have already voted recently."
+msgstr ""
+
+#: includes/member-votes.php:191
+#: includes/shortcodes.php:66
+msgid "Submission failed. Please try again later."
+msgstr ""
+
+#: includes/privacy.php:124
+msgid "Init Review System: reviews"
+msgstr ""
+
+#: includes/privacy.php:128
+msgid "Init Review System: reactions"
+msgstr ""
+
+#: includes/privacy.php:132
+msgid "Init Review System: star votes"
+msgstr ""
+
+#: includes/privacy.php:178
+#: includes/review-management.php:359
+#: includes/review-management.php:539
+msgid "Approved"
+msgstr ""
+
+#: includes/privacy.php:179
+#: includes/review-management.php:360
+#: includes/review-management.php:540
+msgid "Pending"
+msgstr ""
+
+#: includes/privacy.php:180
+#: includes/review-management.php:361
+#: includes/review-management.php:541
+msgid "Rejected"
+msgstr ""
+
+#: includes/privacy.php:196
+msgid "Reviews"
+msgstr ""
+
+#: includes/privacy.php:197
+msgid "Reviews you wrote, with your scores."
+msgstr ""
+
+#: includes/privacy.php:201
+#: includes/privacy.php:271
+#: includes/privacy.php:327
+#: includes/review-management.php:582
+#: includes/review-management.php:691
+msgid "Post"
+msgstr ""
+
+#: includes/privacy.php:202
+#: includes/privacy.php:273
+#: includes/privacy.php:329
+#: includes/review-management.php:586
+#: includes/review-management.php:695
+msgid "Date"
+msgstr ""
+
+#: includes/privacy.php:203
+#: includes/review-management.php:585
+#: includes/review-management.php:694
+msgid "Status"
+msgstr ""
+
+#: includes/privacy.php:204
+msgid "Average score"
+msgstr ""
+
+#: includes/privacy.php:205
+#: includes/privacy.php:328
+msgid "Scores"
+msgstr ""
+
+#: includes/privacy.php:206
+#: includes/review-management.php:581
+#: includes/review-management.php:690
+msgid "Review"
+msgstr ""
+
+#: includes/privacy.php:207
+msgid "Link"
+msgstr ""
+
+#: includes/privacy.php:266
+msgid "Reactions"
+msgstr ""
+
+#: includes/privacy.php:267
+msgid "Your reactions to posts."
+msgstr ""
+
+#: includes/privacy.php:272
+msgid "Reaction"
+msgstr ""
+
+#: includes/privacy.php:322
+msgid "Star votes"
+msgstr ""
+
+#: includes/privacy.php:323
+msgid "Your star votes."
+msgstr ""
+
+#: includes/privacy.php:520
+msgid "Reviews were kept, as set by the site."
+msgstr ""
+
+#: includes/privacy.php:527
+msgid "Reviews were kept without your name, so the scores of the posts do not change."
+msgstr ""
+
+#: includes/privacy.php:541
+msgid "Reactions were kept, as set by the site."
+msgstr ""
+
+#: includes/privacy.php:657
+msgid "Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks)."
+msgstr ""
+
+#: includes/privacy.php:658
+msgid "When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. If you are logged in, we remember the stars you gave to a post so you can change them later. Star votes of visitors are only added to the total of the post. When you react to a post while logged in, we store your reaction and the time."
+msgstr ""
+
+#: includes/privacy.php:659
+msgid "Logged-in members can ask us to export or erase this data. When it is erased, your reactions and the record of your star votes are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you."
 msgstr ""
 
 #: includes/reactions-core.php:28
@@ -126,7 +264,7 @@ msgid "Sad"
 msgstr ""
 
 #: includes/reset-metabox.php:49
-#: includes/shortcodes.php:361
+#: includes/shortcodes.php:357
 msgid "Review Score"
 msgstr ""
 
@@ -166,95 +304,88 @@ msgstr ""
 msgid "Save / Update the post to apply changes."
 msgstr ""
 
-#: includes/rest-api.php:207
+#: includes/rest-api.php:228
 #: includes/shortcodes.php:77
 msgid "Your review contains banned words."
 msgstr ""
 
-#: includes/rest-api.php:224
+#: includes/rest-api.php:245
 #: includes/shortcodes.php:78
 msgid "Your review contains banned phrases."
 msgstr ""
 
-#: includes/rest-api.php:239
+#: includes/rest-api.php:260
 #: includes/shortcodes.php:79
 msgid "Your review appears to contain no whitespace. Please rewrite it more naturally."
 msgstr ""
 
-#: includes/rest-api.php:261
+#: includes/rest-api.php:282
 #: includes/shortcodes.php:80
 msgid "Your review repeats the same word too many times."
 msgstr ""
 
-#: includes/rest-api.php:286
-msgid "Invalid post ID or score."
-msgstr ""
-
-#: includes/rest-api.php:294
+#: includes/rest-api.php:315
 msgid "Login required to vote."
 msgstr ""
 
-#: includes/rest-api.php:298
-#: includes/rest-api.php:364
-#: includes/rest-api.php:578
+#: includes/rest-api.php:319
+#: includes/rest-api.php:370
+#: includes/rest-api.php:609
 #: includes/shortcodes.php:71
 msgid "Invalid nonce."
 msgstr ""
 
-#: includes/rest-api.php:304
-msgid "You have already voted recently."
-msgstr ""
-
-#: includes/rest-api.php:348
+#: includes/rest-api.php:354
+#: includes/rest-api.php:489
 #: includes/shortcodes.php:72
 msgid "Invalid request data."
 msgstr ""
 
-#: includes/rest-api.php:360
+#: includes/rest-api.php:366
 #: includes/shortcodes.php:70
 msgid "Login required to submit review."
 msgstr ""
 
-#: includes/rest-api.php:376
+#: includes/rest-api.php:382
 #: includes/shortcodes.php:73
 msgid "No valid scores provided."
 msgstr ""
 
-#: includes/rest-api.php:381
+#: includes/rest-api.php:387
 #: includes/shortcodes.php:75
 msgid "You have already submitted a review."
 msgstr ""
 
-#: includes/rest-api.php:390
+#: includes/rest-api.php:396
 #: includes/shortcodes.php:76
 msgid "You have already submitted a review from this IP."
 msgstr ""
 
-#: includes/rest-api.php:408
+#: includes/rest-api.php:414
 #: includes/shortcodes.php:81
 msgid "Could not insert review."
 msgstr ""
 
-#: includes/rest-api.php:432
+#: includes/rest-api.php:439
 msgid "Review submitted successfully."
 msgstr ""
 
-#: includes/rest-api.php:570
+#: includes/rest-api.php:601
 msgid "Login required."
 msgstr ""
 
-#: includes/rest-api.php:593
+#: includes/rest-api.php:624
 msgid "Could not update reaction."
 msgstr ""
 
 #: includes/review-management.php:25
 #: includes/review-management.php:26
-#: includes/review-management.php:515
+#: includes/review-management.php:528
 msgid "Manage Reviews"
 msgstr ""
 
 #. translators: %d is the number of reviews approved.
-#: includes/review-management.php:292
+#: includes/review-management.php:305
 #, php-format
 msgid "%d review approved."
 msgid_plural "%d reviews approved."
@@ -262,7 +393,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d is the number of reviews rejected.
-#: includes/review-management.php:298
+#: includes/review-management.php:311
 #, php-format
 msgid "%d review rejected."
 msgid_plural "%d reviews rejected."
@@ -270,181 +401,146 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d is the number of reviews deleted.
-#: includes/review-management.php:304
+#: includes/review-management.php:317
 #, php-format
 msgid "%d review deleted."
 msgid_plural "%d reviews deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/review-management.php:309
+#: includes/review-management.php:322
 msgid "Review approved."
 msgstr ""
 
-#: includes/review-management.php:314
+#: includes/review-management.php:327
 msgid "Review rejected."
 msgstr ""
 
-#: includes/review-management.php:319
+#: includes/review-management.php:332
 msgid "Review deleted successfully."
 msgstr ""
 
-#: includes/review-management.php:324
+#: includes/review-management.php:337
 msgid "Failed to delete review."
 msgstr ""
 
-#: includes/review-management.php:346
-#: includes/review-management.php:526
-msgid "Approved"
-msgstr ""
-
-#: includes/review-management.php:347
-#: includes/review-management.php:527
-msgid "Pending"
-msgstr ""
-
-#: includes/review-management.php:348
-#: includes/review-management.php:528
-msgid "Rejected"
-msgstr ""
-
-#: includes/review-management.php:505
+#: includes/review-management.php:518
 msgid "Are you sure you want to delete this review?"
 msgstr ""
 
-#: includes/review-management.php:525
+#: includes/review-management.php:538
 msgid "All Statuses"
 msgstr ""
 
-#: includes/review-management.php:531
-#: includes/shortcodes.php:373
+#: includes/review-management.php:544
+#: includes/shortcodes.php:369
 msgid "Post ID"
 msgstr ""
 
-#: includes/review-management.php:533
+#: includes/review-management.php:546
 msgid "User ID"
 msgstr ""
 
-#: includes/review-management.php:535
+#: includes/review-management.php:548
 msgid "Search content..."
 msgstr ""
 
-#: includes/review-management.php:537
+#: includes/review-management.php:550
 msgid "Filter"
 msgstr ""
 
-#: includes/review-management.php:540
+#: includes/review-management.php:553
 msgid "Clear"
 msgstr ""
 
-#: includes/review-management.php:552
-#: includes/review-management.php:691
+#: includes/review-management.php:565
+#: includes/review-management.php:704
 msgid "Bulk Actions"
 msgstr ""
 
-#: includes/review-management.php:553
-#: includes/review-management.php:654
-#: includes/review-management.php:692
+#: includes/review-management.php:566
+#: includes/review-management.php:667
+#: includes/review-management.php:705
 msgid "Approve"
 msgstr ""
 
-#: includes/review-management.php:554
-#: includes/review-management.php:660
-#: includes/review-management.php:693
+#: includes/review-management.php:567
+#: includes/review-management.php:673
+#: includes/review-management.php:706
 msgid "Reject"
 msgstr ""
 
-#: includes/review-management.php:555
-#: includes/review-management.php:665
-#: includes/review-management.php:694
+#: includes/review-management.php:568
+#: includes/review-management.php:678
+#: includes/review-management.php:707
 msgid "Delete"
 msgstr ""
 
-#: includes/review-management.php:557
-#: includes/review-management.php:696
+#: includes/review-management.php:570
+#: includes/review-management.php:709
 msgid "Apply"
 msgstr ""
 
-#: includes/review-management.php:568
-#: includes/review-management.php:677
-msgid "Review"
-msgstr ""
-
-#: includes/review-management.php:569
-#: includes/review-management.php:678
-msgid "Post"
-msgstr ""
-
-#: includes/review-management.php:570
-#: includes/review-management.php:679
+#: includes/review-management.php:583
+#: includes/review-management.php:692
 msgid "User"
 msgstr ""
 
-#: includes/review-management.php:571
-#: includes/review-management.php:680
+#: includes/review-management.php:584
+#: includes/review-management.php:693
 msgid "Score"
 msgstr ""
 
-#: includes/review-management.php:572
-#: includes/review-management.php:681
-msgid "Status"
-msgstr ""
-
-#: includes/review-management.php:573
-#: includes/review-management.php:682
-msgid "Date"
-msgstr ""
-
-#: includes/review-management.php:574
-#: includes/review-management.php:683
+#: includes/review-management.php:587
+#: includes/review-management.php:696
 msgid "Actions"
 msgstr ""
 
-#: includes/review-management.php:581
+#: includes/review-management.php:594
 msgid "No reviews found."
 msgstr ""
 
-#: includes/review-management.php:620
+#: includes/review-management.php:633
 msgid "Post not found"
 msgstr ""
 
-#: includes/review-management.php:634
+#: includes/review-management.php:647
 msgid "User not found"
 msgstr ""
 
-#: includes/review-management.php:637
+#: includes/review-management.php:650
 msgid "Guest"
 msgstr ""
 
 #. translators: %s is the number of items in the list.
-#: includes/review-management.php:705
+#: includes/review-management.php:718
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/review-management.php:734
+#: includes/review-management.php:747
 msgid "Summary"
 msgstr ""
 
-#: includes/review-management.php:737
+#: includes/review-management.php:750
 msgid "Total Reviews:"
 msgstr ""
 
-#: includes/review-management.php:741
+#: includes/review-management.php:754
 msgid "Approved:"
 msgstr ""
 
-#: includes/review-management.php:747
+#: includes/review-management.php:760
 msgid "Pending:"
 msgstr ""
 
-#: includes/review-management.php:753
+#: includes/review-management.php:766
 msgid "Rejected:"
 msgstr ""
 
-#: includes/review-management.php:759
+#: includes/review-management.php:772
 msgid "Average Score:"
 msgstr ""
 
@@ -454,7 +550,7 @@ msgstr ""
 
 #: includes/settings-page.php:32
 #: includes/settings-page.php:33
-#: init-review-system.php:98
+#: init-review-system.php:100
 msgid "Settings"
 msgstr ""
 
@@ -592,7 +688,7 @@ msgid "Init Review System Settings"
 msgstr ""
 
 #: includes/settings-page.php:437
-#: includes/shortcodes.php:360
+#: includes/shortcodes.php:356
 msgid "Shortcode Builder"
 msgstr ""
 
@@ -604,10 +700,6 @@ msgstr ""
 msgid "Your review has been submitted!"
 msgstr ""
 
-#: includes/shortcodes.php:66
-msgid "Submission failed. Please try again later."
-msgstr ""
-
 #: includes/shortcodes.php:67
 #: templates/review-criteria-display.php:51
 msgid "reviews"
@@ -617,72 +709,72 @@ msgstr ""
 msgid "Please rate all required criteria."
 msgstr ""
 
-#: includes/shortcodes.php:356
+#: includes/shortcodes.php:352
 msgid "Copy"
 msgstr ""
 
-#: includes/shortcodes.php:357
+#: includes/shortcodes.php:353
 msgid "Copied!"
 msgstr ""
 
-#: includes/shortcodes.php:358
+#: includes/shortcodes.php:354
 #: templates/review-criteria-display.php:144
 msgid "Close"
 msgstr ""
 
-#: includes/shortcodes.php:359
+#: includes/shortcodes.php:355
 msgid "Shortcode Preview"
 msgstr ""
 
-#: includes/shortcodes.php:363
+#: includes/shortcodes.php:359
 msgid "Review Widget"
 msgstr ""
 
-#: includes/shortcodes.php:364
+#: includes/shortcodes.php:360
 msgid "Review Criteria"
 msgstr ""
 
-#: includes/shortcodes.php:365
+#: includes/shortcodes.php:361
 msgid "Reactions Bar"
 msgstr ""
 
-#: includes/shortcodes.php:366
+#: includes/shortcodes.php:362
 msgid "Show Icon"
 msgstr ""
 
-#: includes/shortcodes.php:367
+#: includes/shortcodes.php:363
 #: assets/js/blocks-editor.js:88
 msgid "Show \"/5\" Suffix"
 msgstr ""
 
-#: includes/shortcodes.php:368
+#: includes/shortcodes.php:364
 #: assets/js/blocks-editor.js:89
 msgid "Show Review Count"
 msgstr ""
 
-#: includes/shortcodes.php:369
+#: includes/shortcodes.php:365
 #: assets/js/blocks-editor.js:90
 msgid "Hide If No Reviews"
 msgstr ""
 
-#: includes/shortcodes.php:370
+#: includes/shortcodes.php:366
 msgid "Enable Schema.org"
 msgstr ""
 
-#: includes/shortcodes.php:371
+#: includes/shortcodes.php:367
 msgid "Custom Class"
 msgstr ""
 
-#: includes/shortcodes.php:372
+#: includes/shortcodes.php:368
 #: assets/js/blocks-editor.js:166
 msgid "Load CSS"
 msgstr ""
 
-#: includes/shortcodes.php:374
+#: includes/shortcodes.php:370
 msgid "Posts per page"
 msgstr ""
 
-#: includes/utils.php:266
+#: includes/utils.php:326
 #: templates/review-item.php:23
 msgid "Anonymous"
 msgstr ""
@@ -871,52 +963,4 @@ msgstr ""
 #: blocks/review-system/block.json
 msgctxt "block keyword"
 msgid "stars"
-msgstr ""
-
-msgid "Init Review System: reviews"
-msgstr ""
-
-msgid "Init Review System: reactions"
-msgstr ""
-
-msgid "Reviews"
-msgstr ""
-
-msgid "Reviews you wrote, with your scores."
-msgstr ""
-
-msgid "Average score"
-msgstr ""
-
-msgid "Scores"
-msgstr ""
-
-msgid "Link"
-msgstr ""
-
-msgid "Reactions"
-msgstr ""
-
-msgid "Your reactions to posts."
-msgstr ""
-
-msgid "Reaction"
-msgstr ""
-
-msgid "Reviews were kept, as set by the site."
-msgstr ""
-
-msgid "Reviews were kept without your name, so the scores of the posts do not change."
-msgstr ""
-
-msgid "Reactions were kept, as set by the site."
-msgstr ""
-
-msgid "Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks)."
-msgstr ""
-
-msgid "When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. Star votes are only added to the total of the post and are not linked to you. When you react to a post while logged in, we store your reaction and the time."
-msgstr ""
-
-msgid "Logged-in members can ask us to export or erase this data. When it is erased, your reactions are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you."
 msgstr ""

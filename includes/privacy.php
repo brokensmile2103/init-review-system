@@ -10,8 +10,9 @@
  *   'delete' or 'retain'.
  * - Reactions are deleted and the post's reaction counts are recounted. Can be switched to 'retain'.
  *
- * Star votes are stored only as totals per post, without the voter, so there is nothing to
- * export or erase for them. Guest reviews are not linked to an email address.
+ * Star votes of members are exported, and erased by forgetting who voted: the total of the post
+ * does not change (since 2.0.6). Votes of guests are only totals. Guest reviews are not linked to
+ * an email address.
  *
  * @package Init_Review_System
  * @since   2.0.4
@@ -126,6 +127,10 @@ function init_plugin_suite_review_system_register_privacy_exporters( $exporters 
 	$exporters['init-review-system-reactions'] = array(
 		'exporter_friendly_name' => __( 'Init Review System: reactions', 'init-review-system' ),
 		'callback'               => 'init_plugin_suite_review_system_privacy_export_reactions',
+	);
+	$exporters['init-review-system-votes']     = array(
+		'exporter_friendly_name' => __( 'Init Review System: star votes', 'init-review-system' ),
+		'callback'               => 'init_plugin_suite_review_system_privacy_export_votes',
 	);
 	return $exporters;
 }
@@ -266,6 +271,62 @@ function init_plugin_suite_review_system_privacy_export_reactions( $email_addres
 					array( __( 'Post', 'init-review-system' ), init_plugin_suite_review_system_privacy_post_title( (int) $row['post_id'] ) ),
 					array( __( 'Reaction', 'init-review-system' ), $label ),
 					array( __( 'Date', 'init-review-system' ), init_plugin_suite_review_system_privacy_date( $row['created_at'] ) ),
+				)
+			),
+		);
+	}
+
+	return array(
+		'data' => $data,
+		'done' => count( $rows ) < $per_page,
+	);
+}
+
+/**
+ * Export the member's star votes, one page at a time.
+ *
+ * @since 2.0.6
+ *
+ * @param string $email_address Email address.
+ * @param int    $page          Page.
+ * @return array
+ */
+function init_plugin_suite_review_system_privacy_export_votes( $email_address, $page = 1 ) {
+	global $wpdb;
+
+	$user_id = init_plugin_suite_review_system_privacy_user_id( $email_address );
+	if ( ! $user_id || ! init_plugin_suite_review_system_votes_ready() ) {
+		return array(
+			'data' => array(),
+			'done' => true,
+		);
+	}
+
+	$per_page = init_plugin_suite_review_system_privacy_per_page();
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin export, one page at a time.
+	$rows = (array) $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT post_id, score, updated_at FROM {$wpdb->prefix}init_review_votes WHERE user_id = %d ORDER BY post_id ASC LIMIT %d OFFSET %d",
+			$user_id,
+			$per_page,
+			( max( 1, (int) $page ) - 1 ) * $per_page
+		),
+		ARRAY_A
+	);
+
+	$data = array();
+	foreach ( $rows as $row ) {
+		$data[] = array(
+			'group_id'          => 'init-review-system-votes',
+			'group_label'       => __( 'Star votes', 'init-review-system' ),
+			'group_description' => __( 'Your star votes.', 'init-review-system' ),
+			'item_id'           => 'init-review-vote-' . (int) $row['post_id'],
+			'data'              => init_plugin_suite_review_system_privacy_items(
+				array(
+					array( __( 'Post', 'init-review-system' ), init_plugin_suite_review_system_privacy_post_title( (int) $row['post_id'] ) ),
+					array( __( 'Scores', 'init-review-system' ), (float) $row['score'] ),
+					array( __( 'Date', 'init-review-system' ), init_plugin_suite_review_system_privacy_date( $row['updated_at'] ) ),
 				)
 			),
 		);
@@ -486,10 +547,46 @@ function init_plugin_suite_review_system_privacy_erase( $email_address, $page = 
 		}
 		if ( $found >= $per_page ) {
 			$out['done'] = false;
+			return $out;
 		}
 	}
 
+	// Star votes: forget who voted, the total of the post stays.
+	if ( init_plugin_suite_review_system_privacy_erase_votes( $user_id ) ) {
+		$out['items_removed'] = true;
+	}
+
 	return $out;
+}
+
+/**
+ * Forget the star votes of a member. The totals of the posts do not change.
+ *
+ * @since 2.0.6
+ *
+ * @param int $user_id User ID.
+ * @return int Votes forgotten.
+ */
+function init_plugin_suite_review_system_privacy_erase_votes( $user_id ) {
+	global $wpdb;
+
+	if ( ! init_plugin_suite_review_system_votes_ready() ) {
+		return 0;
+	}
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->prefix}init_review_votes WHERE user_id = %d", (int) $user_id ) );
+	if ( ! $post_ids ) {
+		return 0;
+	}
+	$deleted = (int) $wpdb->delete( init_plugin_suite_review_system_votes_table(), array( 'user_id' => (int) $user_id ), array( '%d' ) );
+	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+	foreach ( $post_ids as $post_id ) {
+		wp_cache_delete( "user_vote_{$post_id}_{$user_id}", 'init_review_system' );
+	}
+
+	return $deleted;
 }
 
 // ==========================
@@ -535,6 +632,8 @@ function init_plugin_suite_review_system_privacy_deleted_user( $user_id ) {
 			}
 		}
 	}
+
+	init_plugin_suite_review_system_privacy_erase_votes( $user_id );
 }
 
 // ==========================
@@ -556,8 +655,8 @@ function init_plugin_suite_review_system_privacy_policy_content() {
 	}
 
 	$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks).', 'init-review-system' ) . '</p>';
-	$content .= '<p>' . esc_html__( 'When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. Star votes are only added to the total of the post and are not linked to you. When you react to a post while logged in, we store your reaction and the time.', 'init-review-system' ) . '</p>';
-	$content .= '<p>' . esc_html__( 'Logged-in members can ask us to export or erase this data. When it is erased, your reactions are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you.', 'init-review-system' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. If you are logged in, we remember the stars you gave to a post so you can change them later. Star votes of visitors are only added to the total of the post. When you react to a post while logged in, we store your reaction and the time.', 'init-review-system' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'Logged-in members can ask us to export or erase this data. When it is erased, your reactions and the record of your star votes are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you.', 'init-review-system' ) . '</p>';
 
 	wp_add_privacy_policy_content( 'Init Review System', wp_kses_post( $content ) );
 }

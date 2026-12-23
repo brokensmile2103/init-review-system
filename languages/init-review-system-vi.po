@@ -1,10 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Init Review System\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-review-"
-"system\n"
-"POT-Creation-Date: 2026-09-26T04:28:46+00:00\n"
-"PO-Revision-Date: 2026-09-26\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-review-system\n"
+"POT-Creation-Date: 2026-12-23T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-23T00:00:00+07:00\n"
 "Last-Translator: Init HTML\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -14,34 +13,29 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
-#: init-review-system.php includes/abilities-api.php:31 includes/blocks.php:42
-#: includes/settings-page.php:20 includes/shortcodes.php:362
+#: init-review-system.php:5 includes/abilities-api.php:31
+#: includes/blocks.php:42 includes/privacy.php:357
+#: includes/settings-page.php:20 includes/shortcodes.php:358
 msgid "Init Review System"
 msgstr "Init Review System"
 
 #. Plugin URI of the plugin
-#: init-review-system.php
+#: init-review-system.php:7
 msgid "https://inithtml.com/plugin/init-review-system/"
 msgstr "https://inithtml.com/plugin/init-review-system/"
 
 #. Description of the plugin
-#: init-review-system.php
-msgid ""
-"Multi-criteria review system with admin dashboard, bulk management tools, "
-"REST API endpoints, Block Editor blocks, Abilities API support, and rich "
-"schema support for WordPress sites."
-msgstr ""
-"Hệ thống đánh giá đa tiêu chí với bảng điều khiển quản trị, công cụ quản lý "
-"hàng loạt, API endpoints, block cho Block Editor, hỗ trợ Abilities API và "
-"schema phong phú cho WordPress."
+#: init-review-system.php:9
+msgid "Multi-criteria review system with admin dashboard, bulk management tools, REST API endpoints, Block Editor blocks, Abilities API support, and rich schema support for WordPress sites."
+msgstr "Hệ thống đánh giá đa tiêu chí với bảng điều khiển quản trị, công cụ quản lý hàng loạt, API endpoints, block cho Block Editor, hỗ trợ Abilities API và schema phong phú cho WordPress."
 
 #. Author of the plugin
-#: init-review-system.php
+#: init-review-system.php:13
 msgid "Init HTML"
 msgstr "Init HTML"
 
 #. Author URI of the plugin
-#: init-review-system.php
+#: init-review-system.php:15
 msgid "https://inithtml.com/"
 msgstr "https://inithtml.com/"
 
@@ -54,12 +48,8 @@ msgid "Get Review Score"
 msgstr "Lấy điểm đánh giá"
 
 #: includes/abilities-api.php:57
-msgid ""
-"Returns the average 5-star score and vote count for a post, the same data "
-"shown by the [init_review_score] shortcode."
-msgstr ""
-"Trả về điểm trung bình (thang 5 sao) và số lượt đánh giá của một bài viết — "
-"cùng dữ liệu hiển thị bởi shortcode [init_review_score]."
+msgid "Returns the average 5-star score and vote count for a post, the same data shown by the [init_review_score] shortcode."
+msgstr "Trả về điểm trung bình (thang 5 sao) và số lượt đánh giá của một bài viết — cùng dữ liệu hiển thị bởi shortcode [init_review_score]."
 
 #: includes/abilities-api.php:64
 msgid "The post ID to get the review score for."
@@ -70,13 +60,8 @@ msgid "Get Criteria Reviews"
 msgstr "Lấy đánh giá theo tiêu chí"
 
 #: includes/abilities-api.php:95
-msgid ""
-"Returns the multi-criteria score breakdown and a page of written reviews for "
-"a post, the same data used by the [init_review_criteria] shortcode."
-msgstr ""
-"Trả về điểm số chi tiết theo từng tiêu chí và một trang review bằng văn bản "
-"của một bài viết — cùng dữ liệu được shortcode [init_review_criteria] sử "
-"dụng."
+msgid "Returns the multi-criteria score breakdown and a page of written reviews for a post, the same data used by the [init_review_criteria] shortcode."
+msgstr "Trả về điểm số chi tiết theo từng tiêu chí và một trang review bằng văn bản của một bài viết — cùng dữ liệu được shortcode [init_review_criteria] sử dụng."
 
 #: includes/abilities-api.php:102
 msgid "The post ID to get reviews for."
@@ -95,12 +80,8 @@ msgid "Get Reactions Summary"
 msgstr "Lấy tổng hợp reactions"
 
 #: includes/abilities-api.php:167
-msgid ""
-"Returns emoji reaction counts for a post, the same data used by the "
-"[init_reactions] shortcode."
-msgstr ""
-"Trả về số lượt reaction emoji của một bài viết — cùng dữ liệu được shortcode "
-"[init_reactions] sử dụng."
+msgid "Returns emoji reaction counts for a post, the same data used by the [init_reactions] shortcode."
+msgstr "Trả về số lượt reaction emoji của một bài viết — cùng dữ liệu được shortcode [init_reactions] sử dụng."
 
 #: includes/abilities-api.php:174
 msgid "The post ID to get reactions for."
@@ -110,10 +91,133 @@ msgstr "ID bài viết cần lấy reactions."
 msgid "A valid post ID is required."
 msgstr "Cần một ID bài viết hợp lệ."
 
-#: includes/criteria-review.php:268 includes/rest-api.php:516
-#: includes/rest-api.php:561
+#: includes/criteria-review.php:271 includes/rest-api.php:547
+#: includes/rest-api.php:592
 msgid "Invalid post ID."
 msgstr "ID bài viết không hợp lệ."
+
+#: includes/member-votes.php:175 includes/rest-api.php:307
+msgid "Invalid post ID or score."
+msgstr "ID bài viết hoặc điểm đánh giá không hợp lệ."
+
+#: includes/member-votes.php:185
+msgid "You have already voted recently."
+msgstr "Bạn đã bình chọn gần đây rồi."
+
+#: includes/member-votes.php:191 includes/shortcodes.php:66
+msgid "Submission failed. Please try again later."
+msgstr "Gửi đánh giá thất bại. Vui lòng thử lại sau."
+
+#: includes/privacy.php:124
+msgid "Init Review System: reviews"
+msgstr "Init Review System: đánh giá"
+
+#: includes/privacy.php:128
+msgid "Init Review System: reactions"
+msgstr "Init Review System: cảm xúc"
+
+#: includes/privacy.php:132
+msgid "Init Review System: star votes"
+msgstr "Init Review System: lượt chấm sao"
+
+#: includes/privacy.php:178 includes/review-management.php:359
+#: includes/review-management.php:539
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#: includes/privacy.php:179 includes/review-management.php:360
+#: includes/review-management.php:540
+msgid "Pending"
+msgstr "Chờ duyệt"
+
+#: includes/privacy.php:180 includes/review-management.php:361
+#: includes/review-management.php:541
+msgid "Rejected"
+msgstr "Đã từ chối"
+
+#: includes/privacy.php:196
+msgid "Reviews"
+msgstr "Đánh giá"
+
+#: includes/privacy.php:197
+msgid "Reviews you wrote, with your scores."
+msgstr "Các đánh giá bạn đã viết, kèm điểm số."
+
+#: includes/privacy.php:201 includes/privacy.php:271 includes/privacy.php:327
+#: includes/review-management.php:582 includes/review-management.php:691
+msgid "Post"
+msgstr "Bài viết"
+
+#: includes/privacy.php:202 includes/privacy.php:273 includes/privacy.php:329
+#: includes/review-management.php:586 includes/review-management.php:695
+msgid "Date"
+msgstr "Ngày"
+
+#: includes/privacy.php:203 includes/review-management.php:585
+#: includes/review-management.php:694
+msgid "Status"
+msgstr "Trạng thái"
+
+#: includes/privacy.php:204
+msgid "Average score"
+msgstr "Điểm trung bình"
+
+#: includes/privacy.php:205 includes/privacy.php:328
+msgid "Scores"
+msgstr "Điểm theo tiêu chí"
+
+#: includes/privacy.php:206 includes/review-management.php:581
+#: includes/review-management.php:690
+msgid "Review"
+msgstr "Đánh giá"
+
+#: includes/privacy.php:207
+msgid "Link"
+msgstr "Liên kết"
+
+#: includes/privacy.php:266
+msgid "Reactions"
+msgstr "Cảm xúc"
+
+#: includes/privacy.php:267
+msgid "Your reactions to posts."
+msgstr "Cảm xúc bạn đã bày tỏ với các bài viết."
+
+#: includes/privacy.php:272
+msgid "Reaction"
+msgstr "Cảm xúc"
+
+#: includes/privacy.php:322
+msgid "Star votes"
+msgstr "Lượt chấm sao"
+
+#: includes/privacy.php:323
+msgid "Your star votes."
+msgstr "Các lượt chấm sao của bạn."
+
+#: includes/privacy.php:520
+msgid "Reviews were kept, as set by the site."
+msgstr "Đánh giá được giữ lại theo thiết lập của site."
+
+#: includes/privacy.php:527
+msgid "Reviews were kept without your name, so the scores of the posts do not change."
+msgstr "Đánh giá được giữ lại nhưng không còn gắn với tên của bạn, để điểm của bài viết không thay đổi."
+
+#: includes/privacy.php:541
+msgid "Reactions were kept, as set by the site."
+msgstr "Cảm xúc được giữ lại theo thiết lập của site."
+
+#: includes/privacy.php:657
+msgid "Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks)."
+msgstr "Init Review System lưu các dữ liệu sau về người chấm điểm, đánh giá hoặc bày tỏ cảm xúc với bài viết. Hãy chỉnh lại nội dung cho đúng với thiết lập của bạn (đánh giá của khách, chống trùng lặp)."
+
+#: includes/privacy.php:658
+msgid "When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. If you are logged in, we remember the stars you gave to a post so you can change them later. Star votes of visitors are only added to the total of the post. When you react to a post while logged in, we store your reaction and the time."
+msgstr "Khi bạn viết đánh giá, chúng tôi lưu điểm số, nội dung, thời gian và tài khoản của bạn nếu đã đăng nhập. Để chống đánh giá và bình chọn trùng lặp, chúng tôi có thể lưu một mã ngắn tạo từ địa chỉ IP của bạn cùng với đánh giá và, trong tối đa một tuần, cùng với bài viết. Nếu bạn đã đăng nhập, chúng tôi nhớ số sao bạn đã chấm cho từng bài để bạn đổi lại sau này. Lượt chấm sao của khách chỉ được cộng vào tổng điểm của bài viết. Khi bạn bày tỏ cảm xúc với bài viết trong lúc đã đăng nhập, chúng tôi lưu cảm xúc đó và thời gian."
+
+#: includes/privacy.php:659
+msgid "Logged-in members can ask us to export or erase this data. When it is erased, your reactions and the record of your star votes are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you."
+msgstr "Thành viên đã đăng nhập có thể yêu cầu xuất hoặc xoá dữ liệu này. Khi xoá, cảm xúc và bản ghi các lượt chấm sao của bạn sẽ bị xoá, còn đánh giá vẫn nằm trên bài viết nhưng không còn tên của bạn, để điểm của bài không thay đổi. Đánh giá viết với tư cách khách không gắn với địa chỉ email nên chúng tôi không thể tìm lại cho bạn."
 
 #: includes/reactions-core.php:28
 msgid "Upvote"
@@ -139,14 +243,13 @@ msgstr "Tức giận"
 msgid "Sad"
 msgstr "Buồn"
 
-#: includes/reset-metabox.php:49 includes/shortcodes.php:361
+#: includes/reset-metabox.php:49 includes/shortcodes.php:357
 msgid "Review Score"
 msgstr "Điểm đánh giá"
 
 #: includes/reset-metabox.php:74
 msgid "No votes yet. This box appears after the first vote."
-msgstr ""
-"Chưa có đánh giá. Metabox sẽ hiển thị sau khi có lượt đánh giá đầu tiên."
+msgstr "Chưa có đánh giá. Metabox sẽ hiển thị sau khi có lượt đánh giá đầu tiên."
 
 #: includes/reset-metabox.php:84
 msgid "Avg"
@@ -180,256 +283,217 @@ msgstr "Xóa toàn bộ dữ liệu đánh giá"
 msgid "Save / Update the post to apply changes."
 msgstr "Lưu / Cập nhật bài viết để áp dụng thay đổi."
 
-#: includes/rest-api.php:207 includes/shortcodes.php:77
+#: includes/rest-api.php:228 includes/shortcodes.php:77
 msgid "Your review contains banned words."
 msgstr "Bài đánh giá của bạn chứa từ bị cấm."
 
-#: includes/rest-api.php:224 includes/shortcodes.php:78
+#: includes/rest-api.php:245 includes/shortcodes.php:78
 msgid "Your review contains banned phrases."
 msgstr "Bài đánh giá của bạn chứa cụm từ bị cấm."
 
-#: includes/rest-api.php:239 includes/shortcodes.php:79
-msgid ""
-"Your review appears to contain no whitespace. Please rewrite it more "
-"naturally."
-msgstr ""
-"Bài đánh giá của bạn dường như không có khoảng trắng. Vui lòng viết lại tự "
-"nhiên hơn."
+#: includes/rest-api.php:260 includes/shortcodes.php:79
+msgid "Your review appears to contain no whitespace. Please rewrite it more naturally."
+msgstr "Bài đánh giá của bạn dường như không có khoảng trắng. Vui lòng viết lại tự nhiên hơn."
 
-#: includes/rest-api.php:261 includes/shortcodes.php:80
+#: includes/rest-api.php:282 includes/shortcodes.php:80
 msgid "Your review repeats the same word too many times."
 msgstr "Bài đánh giá của bạn lặp lại cùng một từ quá nhiều lần."
 
-#: includes/rest-api.php:286
-msgid "Invalid post ID or score."
-msgstr "ID bài viết hoặc điểm đánh giá không hợp lệ."
-
-#: includes/rest-api.php:294
+#: includes/rest-api.php:315
 msgid "Login required to vote."
 msgstr "Cần đăng nhập để bình chọn."
 
-#: includes/rest-api.php:298 includes/rest-api.php:364
-#: includes/rest-api.php:578 includes/shortcodes.php:71
+#: includes/rest-api.php:319 includes/rest-api.php:370
+#: includes/rest-api.php:609 includes/shortcodes.php:71
 msgid "Invalid nonce."
 msgstr "Nonce không hợp lệ."
 
-#: includes/rest-api.php:304
-msgid "You have already voted recently."
-msgstr "Bạn đã bình chọn gần đây rồi."
-
-#: includes/rest-api.php:348 includes/shortcodes.php:72
+#: includes/rest-api.php:354 includes/rest-api.php:489
+#: includes/shortcodes.php:72
 msgid "Invalid request data."
 msgstr "Dữ liệu gửi lên không hợp lệ."
 
-#: includes/rest-api.php:360 includes/shortcodes.php:70
+#: includes/rest-api.php:366 includes/shortcodes.php:70
 msgid "Login required to submit review."
 msgstr "Cần đăng nhập để gửi đánh giá."
 
-#: includes/rest-api.php:376 includes/shortcodes.php:73
+#: includes/rest-api.php:382 includes/shortcodes.php:73
 msgid "No valid scores provided."
 msgstr "Không có điểm đánh giá hợp lệ nào được cung cấp."
 
-#: includes/rest-api.php:381 includes/shortcodes.php:75
+#: includes/rest-api.php:387 includes/shortcodes.php:75
 msgid "You have already submitted a review."
 msgstr "Bạn đã gửi đánh giá rồi."
 
-#: includes/rest-api.php:390 includes/shortcodes.php:76
+#: includes/rest-api.php:396 includes/shortcodes.php:76
 msgid "You have already submitted a review from this IP."
 msgstr "IP này đã gửi đánh giá trước đó."
 
-#: includes/rest-api.php:408 includes/shortcodes.php:81
+#: includes/rest-api.php:414 includes/shortcodes.php:81
 msgid "Could not insert review."
 msgstr "Không thể lưu đánh giá."
 
-#: includes/rest-api.php:432
+#: includes/rest-api.php:439
 msgid "Review submitted successfully."
 msgstr "Gửi đánh giá thành công."
 
-#: includes/rest-api.php:570
+#: includes/rest-api.php:601
 msgid "Login required."
 msgstr "Yêu cầu đăng nhập."
 
-#: includes/rest-api.php:593
+#: includes/rest-api.php:624
 msgid "Could not update reaction."
 msgstr "Không thể cập nhật reaction."
 
 #: includes/review-management.php:25 includes/review-management.php:26
-#: includes/review-management.php:515
+#: includes/review-management.php:528
 msgid "Manage Reviews"
 msgstr "Quản lý đánh giá"
 
 #. translators: %d is the number of reviews approved.
-#: includes/review-management.php:292
+#: includes/review-management.php:305
 #, php-format
 msgid "%d review approved."
 msgid_plural "%d reviews approved."
 msgstr[0] "Đã duyệt %d đánh giá."
 
 #. translators: %d is the number of reviews rejected.
-#: includes/review-management.php:298
+#: includes/review-management.php:311
 #, php-format
 msgid "%d review rejected."
 msgid_plural "%d reviews rejected."
 msgstr[0] "Đã từ chối %d đánh giá."
 
 #. translators: %d is the number of reviews deleted.
-#: includes/review-management.php:304
+#: includes/review-management.php:317
 #, php-format
 msgid "%d review deleted."
 msgid_plural "%d reviews deleted."
 msgstr[0] "Đã xóa %d đánh giá."
 
-#: includes/review-management.php:309
+#: includes/review-management.php:322
 msgid "Review approved."
 msgstr "Đã duyệt đánh giá."
 
-#: includes/review-management.php:314
+#: includes/review-management.php:327
 msgid "Review rejected."
 msgstr "Đã từ chối đánh giá."
 
-#: includes/review-management.php:319
+#: includes/review-management.php:332
 msgid "Review deleted successfully."
 msgstr "Đã xóa đánh giá thành công."
 
-#: includes/review-management.php:324
+#: includes/review-management.php:337
 msgid "Failed to delete review."
 msgstr "Không thể xóa đánh giá."
 
-#: includes/review-management.php:346 includes/review-management.php:526
-msgid "Approved"
-msgstr "Đã duyệt"
-
-#: includes/review-management.php:347 includes/review-management.php:527
-msgid "Pending"
-msgstr "Chờ duyệt"
-
-#: includes/review-management.php:348 includes/review-management.php:528
-msgid "Rejected"
-msgstr "Đã từ chối"
-
-#: includes/review-management.php:505
+#: includes/review-management.php:518
 msgid "Are you sure you want to delete this review?"
 msgstr "Bạn có chắc chắn muốn xóa đánh giá này?"
 
-#: includes/review-management.php:525
+#: includes/review-management.php:538
 msgid "All Statuses"
 msgstr "Tất cả trạng thái"
 
-#: includes/review-management.php:531 includes/shortcodes.php:373
+#: includes/review-management.php:544 includes/shortcodes.php:369
 msgid "Post ID"
 msgstr "ID bài viết"
 
-#: includes/review-management.php:533
+#: includes/review-management.php:546
 msgid "User ID"
 msgstr "ID người dùng"
 
-#: includes/review-management.php:535
+#: includes/review-management.php:548
 msgid "Search content..."
 msgstr "Tìm kiếm nội dung..."
 
-#: includes/review-management.php:537
+#: includes/review-management.php:550
 msgid "Filter"
 msgstr "Lọc"
 
-#: includes/review-management.php:540
+#: includes/review-management.php:553
 msgid "Clear"
 msgstr "Xóa bộ lọc"
 
-#: includes/review-management.php:552 includes/review-management.php:691
+#: includes/review-management.php:565 includes/review-management.php:704
 msgid "Bulk Actions"
 msgstr "Thao tác hàng loạt"
 
-#: includes/review-management.php:553 includes/review-management.php:654
-#: includes/review-management.php:692
+#: includes/review-management.php:566 includes/review-management.php:667
+#: includes/review-management.php:705
 msgid "Approve"
 msgstr "Duyệt"
 
-#: includes/review-management.php:554 includes/review-management.php:660
-#: includes/review-management.php:693
+#: includes/review-management.php:567 includes/review-management.php:673
+#: includes/review-management.php:706
 msgid "Reject"
 msgstr "Từ chối"
 
-#: includes/review-management.php:555 includes/review-management.php:665
-#: includes/review-management.php:694
+#: includes/review-management.php:568 includes/review-management.php:678
+#: includes/review-management.php:707
 msgid "Delete"
 msgstr "Xóa"
 
-#: includes/review-management.php:557 includes/review-management.php:696
+#: includes/review-management.php:570 includes/review-management.php:709
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: includes/review-management.php:568 includes/review-management.php:677
-msgid "Review"
-msgstr "Đánh giá"
-
-#: includes/review-management.php:569 includes/review-management.php:678
-msgid "Post"
-msgstr "Bài viết"
-
-#: includes/review-management.php:570 includes/review-management.php:679
+#: includes/review-management.php:583 includes/review-management.php:692
 msgid "User"
 msgstr "Người dùng"
 
-#: includes/review-management.php:571 includes/review-management.php:680
+#: includes/review-management.php:584 includes/review-management.php:693
 msgid "Score"
 msgstr "Điểm"
 
-#: includes/review-management.php:572 includes/review-management.php:681
-msgid "Status"
-msgstr "Trạng thái"
-
-#: includes/review-management.php:573 includes/review-management.php:682
-msgid "Date"
-msgstr "Ngày"
-
-#: includes/review-management.php:574 includes/review-management.php:683
+#: includes/review-management.php:587 includes/review-management.php:696
 msgid "Actions"
 msgstr "Thao tác"
 
-#: includes/review-management.php:581
+#: includes/review-management.php:594
 msgid "No reviews found."
 msgstr "Không tìm thấy đánh giá nào."
 
-#: includes/review-management.php:620
+#: includes/review-management.php:633
 msgid "Post not found"
 msgstr "Không tìm thấy bài viết"
 
-#: includes/review-management.php:634
+#: includes/review-management.php:647
 msgid "User not found"
 msgstr "Không tìm thấy người dùng"
 
-#: includes/review-management.php:637
+#: includes/review-management.php:650
 msgid "Guest"
 msgstr "Khách"
 
 #. translators: %s is the number of items in the list.
-#: includes/review-management.php:705
+#: includes/review-management.php:718
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] "%s mục"
 
-#: includes/review-management.php:734
+#: includes/review-management.php:747
 msgid "Summary"
 msgstr "Tổng quan"
 
-#: includes/review-management.php:737
+#: includes/review-management.php:750
 msgid "Total Reviews:"
 msgstr "Tổng đánh giá:"
 
-#: includes/review-management.php:741
+#: includes/review-management.php:754
 msgid "Approved:"
 msgstr "Đã duyệt:"
 
-#: includes/review-management.php:747
+#: includes/review-management.php:760
 msgid "Pending:"
 msgstr "Chờ duyệt:"
 
-#: includes/review-management.php:753
+#: includes/review-management.php:766
 msgid "Rejected:"
 msgstr "Đã từ chối:"
 
-#: includes/review-management.php:759
+#: includes/review-management.php:772
 msgid "Average Score:"
 msgstr "Điểm trung bình:"
 
@@ -438,7 +502,7 @@ msgid "Review System"
 msgstr "Review System"
 
 #: includes/settings-page.php:32 includes/settings-page.php:33
-#: init-review-system.php:98
+#: init-review-system.php:100
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -506,8 +570,7 @@ msgstr "Tự động chèn Thanh Phản Ứng ngay trước form bình luận."
 
 #: includes/settings-page.php:238
 msgid "Use this if you want a global injection without editing templates."
-msgstr ""
-"Dùng tuỳ chọn này nếu bạn muốn chèn tự động mà không cần chỉnh sửa template."
+msgstr "Dùng tuỳ chọn này nếu bạn muốn chèn tự động mà không cần chỉnh sửa template."
 
 #: includes/settings-page.php:251
 msgid "Only allow logged-in users to vote."
@@ -523,9 +586,7 @@ msgstr "Giúp tránh trường hợp bấm nhầm khi đánh giá."
 
 #: includes/settings-page.php:280
 msgid "Prevent multiple votes from the same IP (via hashed IP & transient)."
-msgstr ""
-"Ngăn người dùng bình chọn nhiều lần từ cùng một IP (sử dụng IP hash & "
-"transient)."
+msgstr "Ngăn người dùng bình chọn nhiều lần từ cùng một IP (sử dụng IP hash & transient)."
 
 #: includes/settings-page.php:297 includes/settings-page.php:318
 msgid "No (manual shortcode only)"
@@ -560,12 +621,8 @@ msgid "Leave blank to disable"
 msgstr "Để trống để tắt"
 
 #: includes/settings-page.php:384
-msgid ""
-"Run basic client-side checks before submit (e.g., excessive repeated words, "
-"missing whitespaces)."
-msgstr ""
-"Chạy kiểm tra cơ bản phía trình duyệt trước khi gửi (ví dụ: từ lặp quá "
-"nhiều, thiếu khoảng trắng)."
+msgid "Run basic client-side checks before submit (e.g., excessive repeated words, missing whitespaces)."
+msgstr "Chạy kiểm tra cơ bản phía trình duyệt trước khi gửi (ví dụ: từ lặp quá nhiều, thiếu khoảng trắng)."
 
 #: includes/settings-page.php:399
 msgid "One word per line. Exact match (case-insensitive)."
@@ -573,14 +630,13 @@ msgstr "Mỗi dòng một từ. So khớp chính xác (không phân biệt hoa t
 
 #: includes/settings-page.php:415
 msgid "One phrase per line. Substring contains check (case-insensitive)."
-msgstr ""
-"Mỗi dòng một cụm từ. Kiểm tra chứa chuỗi con (không phân biệt hoa thường)."
+msgstr "Mỗi dòng một cụm từ. Kiểm tra chứa chuỗi con (không phân biệt hoa thường)."
 
 #: includes/settings-page.php:428
 msgid "Init Review System Settings"
 msgstr "Cài đặt Init Review System"
 
-#: includes/settings-page.php:437 includes/shortcodes.php:360
+#: includes/settings-page.php:437 includes/shortcodes.php:356
 msgid "Shortcode Builder"
 msgstr "Trình tạo Shortcode"
 
@@ -592,10 +648,6 @@ msgstr "Vui lòng chọn điểm và viết đánh giá."
 msgid "Your review has been submitted!"
 msgstr "Đánh giá của bạn đã được gửi!"
 
-#: includes/shortcodes.php:66
-msgid "Submission failed. Please try again later."
-msgstr "Gửi đánh giá thất bại. Vui lòng thử lại sau."
-
 #: includes/shortcodes.php:67 templates/review-criteria-display.php:51
 msgid "reviews"
 msgstr "đánh giá"
@@ -604,67 +656,67 @@ msgstr "đánh giá"
 msgid "Please rate all required criteria."
 msgstr "Vui lòng chấm điểm tất cả các tiêu chí bắt buộc."
 
-#: includes/shortcodes.php:356
+#: includes/shortcodes.php:352
 msgid "Copy"
 msgstr "Sao chép"
 
-#: includes/shortcodes.php:357
+#: includes/shortcodes.php:353
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: includes/shortcodes.php:358 templates/review-criteria-display.php:144
+#: includes/shortcodes.php:354 templates/review-criteria-display.php:144
 msgid "Close"
 msgstr "Đóng"
 
-#: includes/shortcodes.php:359
+#: includes/shortcodes.php:355
 msgid "Shortcode Preview"
 msgstr "Xem trước Shortcode"
 
-#: includes/shortcodes.php:363
+#: includes/shortcodes.php:359
 msgid "Review Widget"
 msgstr "Widget đánh giá"
 
-#: includes/shortcodes.php:364
+#: includes/shortcodes.php:360
 msgid "Review Criteria"
 msgstr "Đánh giá theo tiêu chí"
 
-#: includes/shortcodes.php:365
+#: includes/shortcodes.php:361
 msgid "Reactions Bar"
 msgstr "Thanh Reactions"
 
-#: includes/shortcodes.php:366
+#: includes/shortcodes.php:362
 msgid "Show Icon"
 msgstr "Hiển thị biểu tượng"
 
-#: includes/shortcodes.php:367 assets/js/blocks-editor.js:88
+#: includes/shortcodes.php:363 assets/js/blocks-editor.js:88
 msgid "Show \"/5\" Suffix"
 msgstr "Hiện hậu tố \"/5\""
 
-#: includes/shortcodes.php:368 assets/js/blocks-editor.js:89
+#: includes/shortcodes.php:364 assets/js/blocks-editor.js:89
 msgid "Show Review Count"
 msgstr "Hiện số lượt đánh giá"
 
-#: includes/shortcodes.php:369 assets/js/blocks-editor.js:90
+#: includes/shortcodes.php:365 assets/js/blocks-editor.js:90
 msgid "Hide If No Reviews"
 msgstr "Ẩn nếu chưa có đánh giá"
 
-#: includes/shortcodes.php:370
+#: includes/shortcodes.php:366
 msgid "Enable Schema.org"
 msgstr "Bật Schema.org"
 
-#: includes/shortcodes.php:371
+#: includes/shortcodes.php:367
 msgid "Custom Class"
 msgstr "Lớp CSS tùy chỉnh"
 
-#: includes/shortcodes.php:372 assets/js/blocks-editor.js:166
+#: includes/shortcodes.php:368 assets/js/blocks-editor.js:166
 msgid "Load CSS"
 msgstr "Tải CSS"
 
-#: includes/shortcodes.php:374
+#: includes/shortcodes.php:370
 msgid "Posts per page"
 msgstr "Số bài trên mỗi trang"
 
-#: includes/utils.php:266 templates/review-item.php:23
+#: includes/utils.php:326 templates/review-item.php:23
 msgid "Anonymous"
 msgstr "Ẩn danh"
 
@@ -793,12 +845,8 @@ msgstr "Đánh giá theo tiêu chí"
 
 #: blocks/review-criteria/block.json
 msgctxt "block description"
-msgid ""
-"Insert the multi-criteria review breakdown, written reviews list, and "
-"submission form."
-msgstr ""
-"Chèn bảng điểm chi tiết theo tiêu chí, danh sách review bằng văn bản, và "
-"form gửi đánh giá."
+msgid "Insert the multi-criteria review breakdown, written reviews list, and submission form."
+msgstr "Chèn bảng điểm chi tiết theo tiêu chí, danh sách review bằng văn bản, và form gửi đánh giá."
 
 #: blocks/review-criteria/block.json blocks/review-score/block.json
 #: blocks/review-system/block.json
@@ -840,8 +888,7 @@ msgstr "Review Widget"
 
 #: blocks/review-system/block.json
 msgctxt "block description"
-msgid ""
-"Insert the interactive 5-star voting widget, with optional Schema.org markup."
+msgid "Insert the interactive 5-star voting widget, with optional Schema.org markup."
 msgstr "Chèn widget đánh giá 5 sao tương tác, có thể kèm markup Schema.org."
 
 #: blocks/review-system/block.json
@@ -853,51 +900,3 @@ msgstr "bình chọn"
 msgctxt "block keyword"
 msgid "stars"
 msgstr "sao"
-
-msgid "Init Review System: reviews"
-msgstr "Init Review System: đánh giá"
-
-msgid "Init Review System: reactions"
-msgstr "Init Review System: cảm xúc"
-
-msgid "Reviews"
-msgstr "Đánh giá"
-
-msgid "Reviews you wrote, with your scores."
-msgstr "Các đánh giá bạn đã viết, kèm điểm số."
-
-msgid "Average score"
-msgstr "Điểm trung bình"
-
-msgid "Scores"
-msgstr "Điểm theo tiêu chí"
-
-msgid "Link"
-msgstr "Liên kết"
-
-msgid "Reactions"
-msgstr "Cảm xúc"
-
-msgid "Your reactions to posts."
-msgstr "Cảm xúc bạn đã bày tỏ với các bài viết."
-
-msgid "Reaction"
-msgstr "Cảm xúc"
-
-msgid "Reviews were kept, as set by the site."
-msgstr "Đánh giá được giữ lại theo thiết lập của site."
-
-msgid "Reviews were kept without your name, so the scores of the posts do not change."
-msgstr "Đánh giá được giữ lại nhưng không còn gắn với tên của bạn, để điểm của bài viết không thay đổi."
-
-msgid "Reactions were kept, as set by the site."
-msgstr "Cảm xúc được giữ lại theo thiết lập của site."
-
-msgid "Init Review System stores the following data about people who rate, review or react to posts. Adjust the text to match your settings (guest reviews, duplicate checks)."
-msgstr "Init Review System lưu các dữ liệu sau về người chấm điểm, đánh giá hoặc bày tỏ cảm xúc với bài viết. Hãy chỉnh lại nội dung cho đúng với thiết lập của bạn (đánh giá của khách, chống trùng lặp)."
-
-msgid "When you write a review, we store your scores, your text, the time and, if you are logged in, your account. To stop duplicate reviews and votes, we may keep a short code made from your IP address with the review and, for up to a week, with the post. Star votes are only added to the total of the post and are not linked to you. When you react to a post while logged in, we store your reaction and the time."
-msgstr "Khi bạn viết đánh giá, chúng tôi lưu điểm số, nội dung, thời gian và tài khoản của bạn nếu đã đăng nhập. Để chống đánh giá và bình chọn trùng lặp, chúng tôi có thể lưu một mã ngắn tạo từ địa chỉ IP của bạn cùng với đánh giá và, trong tối đa một tuần, cùng với bài viết. Lượt chấm sao chỉ được cộng vào tổng điểm của bài viết, không gắn với bạn. Khi bạn bày tỏ cảm xúc với bài viết trong lúc đã đăng nhập, chúng tôi lưu cảm xúc đó và thời gian."
-
-msgid "Logged-in members can ask us to export or erase this data. When it is erased, your reactions are deleted and your reviews stay on the post without your name, so its score does not change. Reviews written as a guest are not linked to an email address, so we cannot find them for you."
-msgstr "Thành viên đã đăng nhập có thể yêu cầu xuất hoặc xoá dữ liệu này. Khi xoá, cảm xúc của bạn sẽ bị xoá, còn đánh giá vẫn nằm trên bài viết nhưng không còn tên của bạn, để điểm của bài không thay đổi. Đánh giá viết với tư cách khách không gắn với địa chỉ email nên chúng tôi không thể tìm lại cho bạn."

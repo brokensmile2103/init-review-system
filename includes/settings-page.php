@@ -66,6 +66,7 @@ function init_plugin_suite_review_system_register_settings() {
 				'js_precheck_enabled'           => false,
 				'banned_words'                  => '',
 				'banned_phrases'                => '',
+				'reply_mode'                    => 'members',
 			),
 		)
 	);
@@ -154,6 +155,14 @@ function init_plugin_suite_review_system_register_settings() {
 		);
 	}
 
+	add_settings_field(
+		'reply_mode',
+		__( 'Replies to reviews', 'init-review-system' ),
+		'init_plugin_suite_review_system_field_reply_mode',
+		INIT_PLUGIN_SUITE_RS_SLUG,
+		'init_plugin_suite_review_system_criteria'
+	);
+
 	// ===== NEW: Fields in Moderation section =====
 	add_settings_field(
 		'js_precheck_enabled',
@@ -220,7 +229,32 @@ function init_plugin_suite_review_system_sanitize_options( $input ) {
 	$output['banned_words']   = str_replace( array( "\r\n", "\r" ), "\n", $banned_words );
 	$output['banned_phrases'] = str_replace( array( "\r\n", "\r" ), "\n", $banned_phrases );
 
+	$reply_mode           = $input['reply_mode'] ?? 'members';
+	$output['reply_mode'] = in_array( $reply_mode, array( 'members', 'team', 'off' ), true ) ? $reply_mode : 'members';
+
 	return $output;
+}
+
+/**
+ * Field: reply_mode (radio).
+ *
+ * @since 2.0.7
+ *
+ * @return void
+ */
+function init_plugin_suite_review_system_field_reply_mode() {
+	$options = get_option( INIT_PLUGIN_SUITE_RS_OPTION );
+
+	init_plugin_suite_review_system_render_radio_group(
+		'reply_mode',
+		$options['reply_mode'] ?? 'members',
+		array(
+			'members' => __( 'All logged-in members', 'init-review-system' ),
+			'team'    => __( 'Only the site team and the author of the post', 'init-review-system' ),
+			'off'     => __( 'Off (existing replies are hidden)', 'init-review-system' ),
+		),
+		__( 'Who can reply to multi-criteria reviews. Replies never change the scores, and use the banned words below.', 'init-review-system' )
+	);
 }
 
 /**

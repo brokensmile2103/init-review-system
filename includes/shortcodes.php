@@ -258,6 +258,7 @@ add_shortcode( 'init_review_criteria', 'init_plugin_suite_review_system_shortcod
  */
 function init_plugin_suite_review_system_shortcode_criteria( $atts ) {
 	init_plugin_suite_review_system_enqueue_assets();
+	init_plugin_suite_review_system_enqueue_reply_assets(); // 2.0.7
 
 	$atts = shortcode_atts(
 		array(

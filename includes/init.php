@@ -58,7 +58,7 @@ function init_plugin_suite_review_system_on_activation( $network_wide = false ) 
 }
 
 /**
- * Tạo/cập nhật các bảng (review, reaction, review meta, phiếu của thành viên) và ghi lại DB version cho site hiện tại.
+ * Tạo/cập nhật các bảng (review, reaction, review meta, phiếu của thành viên, trả lời) và ghi lại DB version cho site hiện tại.
  *
  * @return void
  */
@@ -67,6 +67,7 @@ function init_plugin_suite_review_system_install_tables() {
 	init_plugin_suite_review_system_create_reactions_table();
 	init_plugin_suite_review_system_create_review_meta_table(); // 2.0.3
 	init_plugin_suite_review_system_create_votes_table(); // 2.0.6
+	init_plugin_suite_review_system_create_replies_table(); // 2.0.7
 
 	update_option( 'irs_plugin_db_version', INIT_PLUGIN_SUITE_RS_VERSION );
 }
@@ -123,7 +124,7 @@ function init_plugin_suite_review_system_on_new_blog( $blog_id ) {
 add_action( 'admin_init', 'init_plugin_suite_review_system_maybe_check_tables' );
 
 /**
- * Chạy lại dbDelta() khi DB version lưu trong option cũ hơn plugin.
+ * Chạy lại dbDelta() khi DB version lưu trong option khác version của plugin.
  *
  * DbDelta() an toàn khi chạy lại nhiều lần: nó chỉ ADD COLUMN/ADD KEY còn
  * thiếu, không đụng tới dữ liệu sẵn có — nên các thay đổi schema ở bản mới
@@ -134,7 +135,8 @@ add_action( 'admin_init', 'init_plugin_suite_review_system_maybe_check_tables' )
 function init_plugin_suite_review_system_maybe_check_tables() {
 	$db_version = get_option( 'irs_plugin_db_version', '0.0.0' );
 
-	if ( version_compare( $db_version, INIT_PLUGIN_SUITE_RS_VERSION, '>=' ) ) {
+	// 2.0.7: so khác thay vì so nhỏ hơn. Site từng chạy một bản có số phiên bản lớn hơn vẫn phải được kiểm tra lại.
+	if ( INIT_PLUGIN_SUITE_RS_VERSION === (string) $db_version ) {
 		return; // Đã đúng version, không làm gì cả.
 	}
 

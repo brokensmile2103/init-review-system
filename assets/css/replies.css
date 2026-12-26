@@ -1,0 +1,136 @@
+/* Init Review System — replies to reviews (2.0.7). Colors come from the theme. */
+.init-review-replies {
+    margin-top: 12px;
+}
+.init-review-replies:has([data-irs-reply-id]) {
+    padding-inline-start: 14px;
+    border-inline-start: 2px solid rgba(128, 128, 128, .25);
+}
+.init-review-replies-list:empty {
+    display: none;
+}
+.init-review-reply {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.init-review-reply.is-target .init-review-reply-text {
+    border-radius: 6px;
+    box-shadow: 0 0 0 4px rgba(243, 156, 18, .15);
+    background: rgba(243, 156, 18, .15);
+}
+.init-review-reply-avatar {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.init-review-reply-main {
+    flex: 1;
+    min-width: 0;
+}
+.init-review-reply-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    font-size: .9rem;
+}
+.init-review-reply-role {
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: rgba(243, 156, 18, .18);
+    font-size: .75rem;
+    font-weight: 600;
+}
+.is-reviewer .init-review-reply-role {
+    background: rgba(128, 128, 128, .18);
+}
+.init-review-reply-date {
+    font-size: .8rem;
+    opacity: .65;
+}
+.init-review-reply-text {
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+}
+.init-review-reply-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+}
+.init-review-reply-actions button,
+.init-review-replies-more,
+.init-review-reply-btn {
+    padding: 4px 0;
+    border: 0;
+    background: none !important; /* many themes color every button */
+    color: inherit !important;
+    font: inherit;
+    font-size: .85rem;
+    opacity: .75;
+    cursor: pointer;
+}
+.init-review-replies-more {
+    display: block;
+}
+.init-review-reply-btn {
+    font-weight: 600;
+}
+.init-review-reply-actions button:hover,
+.init-review-replies-more:hover,
+.init-review-reply-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+.init-review-reply-form {
+    margin: 6px 0 10px;
+}
+.init-review-reply-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 74px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid rgba(128, 128, 128, .4);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+.init-review-reply-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+.init-review-reply-form-msg {
+    flex: 1;
+    min-width: 0;
+    color: #d63638;
+    font-size: .85rem;
+}
+.init-review-reply-form-row button {
+    padding: 6px 16px;
+    border: 1px solid rgba(128, 128, 128, .4);
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.init-review-reply-form-row button[type="submit"] {
+    border-color: #f39c12;
+    background: #f39c12;
+    color: #1d1d1d;
+    font-weight: 600;
+}
+.init-review-reply-form-row button:disabled {
+    opacity: .6;
+    cursor: default;
+}

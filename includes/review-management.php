@@ -501,6 +501,13 @@ function init_plugin_suite_review_system_get_admin_stats() {
  * @return void
  */
 function init_plugin_suite_review_system_render_management_page() {
+	// 2.0.7: tab trả lời.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Chỉ đọc để chọn tab.
+	if ( isset( $_GET['view'] ) && 'replies' === $_GET['view'] ) {
+		init_plugin_suite_review_system_render_replies_page();
+		return;
+	}
+
 	// Get current filters with proper sanitization and nonce-less GET handling.
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended
 	$filters = array(
@@ -516,6 +523,8 @@ function init_plugin_suite_review_system_render_management_page() {
 	$data = init_plugin_suite_review_system_get_reviews_for_admin( $filters );
 
 	$delete_confirm = __( 'Are you sure you want to delete this review?', 'init-review-system' );
+	$replies        = init_plugin_suite_review_system_get_replies_preview( wp_list_pluck( $data['reviews'], 'id' ) ); // 2.0.7
+	$replies_ready  = init_plugin_suite_review_system_replies_ready();
 
 	$status_colors = array(
 		'approved' => '#46b450',
@@ -528,6 +537,7 @@ function init_plugin_suite_review_system_render_management_page() {
 		<h1><?php esc_html_e( 'Manage Reviews', 'init-review-system' ); ?></h1>
 
 		<?php init_plugin_suite_review_system_render_management_notice(); ?>
+		<?php init_plugin_suite_review_system_render_management_tabs( 'reviews' ); ?>
 
 		<!-- Filters -->
 		<div class="tablenav top">
@@ -622,6 +632,19 @@ function init_plugin_suite_review_system_render_management_page() {
 										<div style="color: #666; line-height: 1.4;">
 											<?php echo esc_html( wp_trim_words( (string) $review['review_content'], 15 ) ); ?>
 										</div>
+										<?php if ( $replies_ready && 'approved' === $review['status'] ) : ?>
+											<a href="<?php echo esc_url( init_plugin_suite_review_system_replies_url( $review_id ) ); ?>">
+												<?php
+												$reply_total = (int) ( $replies[ $review_id ]['total'] ?? 0 );
+												if ( $reply_total ) {
+													// translators: %s is the number of replies.
+													echo esc_html( sprintf( _n( '%s reply', '%s replies', $reply_total, 'init-review-system' ), number_format_i18n( $reply_total ) ) );
+												} else {
+													esc_html_e( 'Reply', 'init-review-system' );
+												}
+												?>
+											</a>
+										<?php endif; ?>
 									</div>
 								</td>
 								<td>

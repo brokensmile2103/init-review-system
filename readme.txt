@@ -4,7 +4,7 @@ Tags: review, rating, vote, reaction, schema
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-review-system](https
 - **NEW: Block Editor (Gutenberg) support** — 4 blocks, one per shortcode
 - **NEW: Abilities API support (WordPress 6.9+)** — 3 read-only abilities
 - 5-star voting via frontend
-- Multi-criteria review support
+- Multi-criteria review support, with replies
 - Emoji Reactions with Login Enforcement
 - Average score display
 - Optional login requirement
@@ -41,6 +41,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-review-system](https
 - Abilities API (WordPress 6.9+): review score, criteria reviews, and reactions summary exposed as discoverable, executable abilities via `wp_get_abilities()` and the `wp-abilities/v1` REST namespace
 - 5-star rating system
 - Multi-criteria review scoring (up to 5 custom criteria)
+- Replies to multi-criteria reviews: members, authors and the site team can answer a review. Choose who can reply, or turn it off
 - Emoji-based reactions bar with live counts (requires login)
 - REST API endpoint for reactions: `/wp-json/initrsys/v1/reactions/toggle`
 - Reactions stored in both post meta and dedicated user↔post mapping table
@@ -210,7 +211,29 @@ Return `false` to stop the main front-end stylesheet from being loaded on every 
 Fires after an admin approves, rejects, or deletes reviews (single or bulk).
 **Params:** `string $action`, `int[] $review_ids`, `int $affected_rows`
 
+**`init_plugin_suite_review_system_reply_mode`** *(since 2.0.7)*
+Who can reply to reviews: `members`, `team` or `off`.
+**Params:** `string $mode`
+
+**`init_plugin_suite_review_system_can_reply`** *(since 2.0.7)*
+Allow or refuse a member to reply to one review.
+**Params:** `bool $can`, `array $review`, `int $user_id`
+
+**`init_plugin_suite_review_system_pre_add_reply`** *(since 2.0.7)*
+Return a `WP_Error` to refuse a reply before it is saved.
+**Params:** `null|WP_Error $error`, `array $review`, `string $content`, `int $user_id`
+
+**`init_plugin_suite_review_system_reply_limits`**, **`init_plugin_suite_review_system_reply_max_length`** *(since 2.0.7)*
+Seconds between two replies and replies per hour (default `10` and `30`, no limit for the site team and the author of the post), and characters per reply (default `1000`).
+
+**`init_plugin_suite_review_system_reply_added`**, **`init_plugin_suite_review_system_reply_updated`**, **`init_plugin_suite_review_system_replies_deleted`** *(actions, since 2.0.7)*
+Fire after a reply is added (`array $reply`, `array $review`), edited (`array $reply`) or deleted (`array[] $replies`). Use the first one to notify the reviewer.
+
+**REST API for replies** *(since 2.0.7)*
+`GET /wp-json/initrsys/v1/review-replies?review_id=1&after=0`, `POST /review-replies` (`review_id`, `content`), `POST /review-replies/{id}` (`content`), `DELETE /review-replies/{id}`.
+
 **JavaScript events**
+Since 2.0.7, on `document`: `init-review-system:login-required` (cancelable, a visitor pressed Reply), `init-review-system:reply-form` (a reply box has opened) and `init-review-system:replies-updated`.
 Dispatch `init-review-system:criteria-loaded` on `document` after injecting review markup via AJAX (safe to fire multiple times). Since 2.0.1, dispatch `init-review-system:reactions-loaded` (or call `window.initReviewSystemReactions()`) after injecting a reactions bar.
 
 **`init_plugin_suite_review_system_ttl`**
@@ -245,10 +268,29 @@ Yes, it works with any post type that uses `the_content()` or `comment_form()`.
 = Does it support multi-criteria reviews? =
 Yes. You can define up to 5 custom criteria and show them using the provided shortcode.
 
+= Can I reply to reviews? =
+Yes, since 2.0.7. Every logged-in member can reply by default. Under **Review System → Settings → Replies to reviews** you can limit it to the site team and the author of the post, or turn it off. You can also reply from **Manage Reviews → Replies**. Replies never change the scores.
+
+= I use my own review-item.php template. How do I show replies? =
+Add this line where the replies should appear: `echo init_plugin_suite_review_system_render_replies( $review );`. The look can be changed with your own `review-replies.php` and `review-reply.php` in the `init-review-system` folder of your theme.
+
 = Does it support 10-star ratings? =
 No. The plugin currently supports only a 5-star scale.
 
 == Changelog ==
+
+= 2.0.7 – December 26, 2026 =
+- **New:** replies to multi-criteria reviews. Every logged-in member can reply by default. In Settings → Replies to reviews you can keep it for the site team and the author of the post, or turn it off
+- **New:** labels next to the name show the author of the post, the site team and the person who wrote the review
+- **New:** members edit and delete their own replies. Each review shows the first replies, the others load with one press
+- **New:** Manage Reviews → Replies: read, search, reply and delete. The list of reviews shows how many replies each one has
+- **New:** a link to a reply opens the right place, even when the reply is behind "Show more replies"
+- **Moderation:** replies use your banned words and phrases, need an account, and have a limit on how fast a member can post
+- **Privacy:** replies are included in Export Personal Data and lose the name of the member with Erase Personal Data and on account deletion. The suggested privacy policy text is updated
+- **Performance:** the script and style load only on pages with multi-criteria reviews. Sites without replies get no extra queries
+- **New (developers):** table `{prefix}init_review_replies`, templates `review-replies.php` and `review-reply.php`, REST routes, filters, actions and JavaScript events for replies
+- Themes with their own `review-item.php` need one line to show replies, see the FAQ
+- Translations: POT file updated, Vietnamese translation updated
 
 = 2.0.6 – December 23, 2026 =
 - **New:** logged-in members now have one star vote per post, on every device. Voting again changes the earlier vote instead of adding another one. Before, the vote was only remembered in the browser, so the same member could vote again from another phone or after clearing the browser. Votes made before this update are kept in the totals

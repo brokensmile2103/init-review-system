@@ -64,5 +64,6 @@ $criteria    = isset( $criteria ) && is_array( $criteria ) ? $criteria : array()
 				<?php endif; ?>
 			<?php endforeach; ?>
 		</div>
+		<?php echo init_plugin_suite_review_system_render_replies( $review ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 2.0.7: escaped in the template. ?>
 	</div>
 </div>

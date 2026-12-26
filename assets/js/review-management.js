@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const selectAll1 = document.getElementById('cb-select-all-1');
     const selectAll2 = document.getElementById('cb-select-all-2');
-    const checkboxes = document.querySelectorAll('input[name="reviews[]"]');
+    const checkboxes = document.querySelectorAll('input[name="reviews[]"], input[name="replies[]"]');
     
     function toggleAll(checked) {
         checkboxes.forEach(cb => cb.checked = checked);
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Update select all state based on individual checkboxes
     checkboxes.forEach(cb => {
         cb.addEventListener('change', function() {
-            const checkedCount = document.querySelectorAll('input[name="reviews[]"]:checked').length;
+            const checkedCount = [...checkboxes].filter(c => c.checked).length;
             const allChecked = checkedCount === checkboxes.length;
             const someChecked = checkedCount > 0;
             
